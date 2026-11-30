@@ -12,7 +12,7 @@ export default function ContactForm({lang='de', household=false,estimate='',topi
  async function submit(e){
    e.preventDefault();if(lock.current)return;const form=e.currentTarget;
    const formData=new FormData(form);
-   if(String(formData.get('website')||'').trim()){set('sent');form.reset();return;}
+   if(String(formData.get('ws_hp_check')||'').trim()){set('sent');form.reset();return;}
    const first=String(formData.get('first')||'').trim();
    const last=String(formData.get('last')||'').trim();
    const email=String(formData.get('email')||'').trim();
@@ -65,7 +65,7 @@ export default function ContactForm({lang='de', household=false,estimate='',topi
   <label>{de?"Handynummer ":t("Telefonnummer ")}<small>{de?"(optional)":t("(freiwillig)")}</small><input name="phone" type="tel" autoComplete="tel" maxLength="45"/></label>
   {household&&<label className="ws-full">{t("Postleitzahl des Haushalts ")}<small>{t("(freiwillig)")}</small><input name="zip" autoComplete="postal-code" inputMode="numeric" pattern="[0-9]{5}" maxLength="5" placeholder={t("z. B. 80331")}/></label>}
   <label className="ws-full">{de?"Ihre Nachricht":t("Nachricht")}<textarea name="message" rows="5" minLength="3" maxLength="5000" required placeholder={household?t("Welche Aufgaben möchten Sie abgeben?"):(de?undefined:t("Wobei können wir Sie unterstützen?"))}/></label></div>
-  <div className="ws-hp" aria-hidden="true"><label htmlFor={id}>{t("Internetseite")}</label><input id={id} name="website" tabIndex="-1" autoComplete="off"/></div>
+  <div className="ws-hp" aria-hidden="true"><label htmlFor={id}>{t("Internetseite")}</label><input id={id} name="ws_hp_check" tabIndex="-1" autoComplete="new-password"/></div>
   <p className="ws-form-note">{t("Wir verwenden diese Angaben, um Ihre Anfrage zu beantworten. ")}<a href={url("/datenschutz")}>{t("Datenschutzhinweise")}</a></p>
   {error&&<p role="alert" className="ws-error">{error}</p>}
   <button className="ws-go" type="submit" disabled={status==='sending'}>{status==='sending'?t("Wird gesendet …"):(de?"Nachricht senden":t("Senden"))}<span aria-hidden="true">↗</span></button>
