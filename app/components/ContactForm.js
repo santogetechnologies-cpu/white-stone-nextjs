@@ -13,21 +13,39 @@ export default function ContactForm({lang='de', household=false,estimate='',topi
    e.preventDefault();if(lock.current)return;const form=e.currentTarget;
    const formData=new FormData(form);
    if(String(formData.get('website')||'').trim()){set('sent');form.reset();return;}
-   formData.delete('website');
    const first=String(formData.get('first')||'').trim();
    const last=String(formData.get('last')||'').trim();
+   const email=String(formData.get('email')||'').trim();
+   const phone=String(formData.get('phone')||'').trim();
+   const zip=String(formData.get('zip')||'').trim();
+   const message=String(formData.get('message')||'').trim();
    const fullName=`${first} ${last}`.trim();
-   formData.append('access_key',WEB3FORMS_KEY);
-   formData.append('name',fullName);
-   formData.append('from_name',fullName||'White Stone Website');
-   formData.append('subject',`White Stone | ${household?'Haushaltsanfrage':'Kontaktanfrage'}${topic?` (${topic})`:''}`);
-   formData.append('kind',household?'haushalt':'kontakt');
-   if(topic)formData.append('topic',topic);
-   if(estimate)formData.append('estimate',estimate);
+   const payload={
+     access_key:WEB3FORMS_KEY,
+     name:fullName,
+     from_name:fullName||'White Stone Website',
+     replyto:email,
+     subject:`White Stone | ${household?'Haushaltsanfrage':'Kontaktanfrage'}${topic?` (${topic})`:''}`,
+     first,
+     last,
+     email,
+     ...(phone?{phone}:{}),
+     ...(zip?{zip}:{}),
+     message,
+     kind:household?'haushalt':'kontakt',
+     ...(topic?{topic}:{}),
+     ...(estimate?{estimate}:{})
+   };
    lock.current=true;set('sending');setError('');
    try{
-     const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:formData});
-     const data=await res.json();
+     const res=await fetch('https://api.web3forms.com/submit',{
+       method:'POST',
+       headers:{'Content-Type':'application/json','Accept':'application/json'},
+       body:JSON.stringify(payload)
+     });
+     const raw=await res.text();
+     let data={};
+     try{data=JSON.parse(raw);}catch{}
      if(!res.ok||!data.success)throw Error(data.message||t("Der Versand ist fehlgeschlagen. Bitte versuchen Sie es erneut."));
      set('sent');form.reset();
      window.dispatchEvent(new CustomEvent('whitestone:enquiry-sent', {
