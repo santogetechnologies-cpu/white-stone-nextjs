@@ -30,6 +30,9 @@ export default function ContactForm({lang='de', household=false,estimate='',topi
      const data=await res.json();
      if(!res.ok||!data.success)throw Error(data.message||t("Der Versand ist fehlgeschlagen. Bitte versuchen Sie es erneut."));
      set('sent');form.reset();
+     window.dispatchEvent(new CustomEvent('whitestone:enquiry-sent', {
+       detail: {form: household ? 'household' : 'contact', language: lang}
+     }));
    }catch(err){
      setError(err.message==='Failed to fetch'?t("Die Verbindung ist unterbrochen. Ihre Eingaben bleiben erhalten."):err.message);
      set('idle');
