@@ -213,7 +213,7 @@ function PrivacyDe({ company, url }) {
         Zum Schutz vor automatisiertem Missbrauch (Spam-Abwehr) nutzt das Formular ein unsichtbares Kontrollfeld (Honeypot) sowie eine kurzzeitige, rein arbeitsspeicherbasierte Begrenzung der Anfragehäufigkeit je IP-Adresse (Rate-Limiting für maximal 10 Minuten, ohne dauerhafte Speicherung). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.
       </p>
       <p>
-        Für die technische Zustellung der Kontaktanfragen per E-Mail nutzen wir den Dienst <strong>Resend</strong> (Resend, Inc.). Die Übermittlung erfolgt ausschließlich zum Zweck der Weiterleitung Ihrer Anfrage an unser Postfach. Sofern dabei Daten in ein Drittland außerhalb der EU/des EWR übermittelt werden, stützt sich dies auf geeignete Garantien gemäß Art. 44 ff. DSGVO (EU-Standardvertragsklauseln bzw. Zertifizierung nach dem EU-US Data Privacy Framework).
+        Für die technische Zustellung der Kontaktanfragen per E-Mail nutzen wir den Dienst <strong>Web3Forms</strong> (api.web3forms.com). Die Übermittlung erfolgt ausschließlich zum Zweck der Weiterleitung Ihrer Anfrage an unser Postfach. Sofern dabei Daten in ein Drittland außerhalb der EU/des EWR übermittelt werden, stützt sich dies auf geeignete Garantien gemäß Art. 44 ff. DSGVO.
       </p>
 
       <h2>6. Lokal eingebundene Schriftarten</h2>
@@ -304,7 +304,7 @@ function PrivacyEn({ company, url }) {
         The legal basis is Art. 6(1)(b) GDPR (pre-contractual steps) or Art. 6(1)(f) GDPR (legitimate interest in responding to enquiries). To protect against automated spam, the form uses an invisible honeypot field and temporary in-memory IP rate-limiting (maximum 10 minutes, no persistent storage) based on Art. 6(1)(f) GDPR.
       </p>
       <p>
-        For technical delivery of enquiry emails, we use <strong>Resend</strong> (Resend, Inc.) as a processor. Where data is transferred outside the EU/EEA, this is safeguarded in accordance with Art. 44 et seq. GDPR (EU Standard Contractual Clauses and/or EU-US Data Privacy Framework certification).
+        For technical delivery of enquiry emails, we use <strong>Web3Forms</strong> (api.web3forms.com) as a service provider. Where data is transferred outside the EU/EEA, this is safeguarded in accordance with Art. 44 et seq. GDPR.
       </p>
 
       <h2>6. Locally Hosted Fonts</h2>

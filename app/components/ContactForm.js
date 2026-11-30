@@ -2,19 +2,38 @@
 import {language} from '../lib/language';
 import {useId,useRef,useState} from 'react';
 
+const WEB3FORMS_KEY = '56817e00-58b1-4168-9fb8-789862ade95d';
+
 export default function ContactForm({lang='de', household=false,estimate='',topic=''}) {
   const {t, url} = language(lang);
   const de = lang !== 'en';
   
- const [status,set]=useState('idle'), [error,setError]=useState('');const lock=useRef(false),key=useRef(null),id=useId();
+ const [status,set]=useState('idle'), [error,setError]=useState('');const lock=useRef(false),id=useId();
  async function submit(e){
    e.preventDefault();if(lock.current)return;const form=e.currentTarget;
-   const values=Object.fromEntries(new FormData(form));const body=JSON.stringify({...values,kind:household?'haushalt':'kontakt',estimate,topic});if(body!==key.current?.body)key.current={body,id:crypto.randomUUID()};
+   const formData=new FormData(form);
+   if(String(formData.get('website')||'').trim()){set('sent');form.reset();return;}
+   formData.delete('website');
+   const first=String(formData.get('first')||'').trim();
+   const last=String(formData.get('last')||'').trim();
+   const fullName=`${first} ${last}`.trim();
+   formData.append('access_key',WEB3FORMS_KEY);
+   formData.append('name',fullName);
+   formData.append('from_name',fullName||'White Stone Website');
+   formData.append('subject',`White Stone | ${household?'Haushaltsanfrage':'Kontaktanfrage'}${topic?` (${topic})`:''}`);
+   formData.append('kind',household?'haushalt':'kontakt');
+   if(topic)formData.append('topic',topic);
+   if(estimate)formData.append('estimate',estimate);
    lock.current=true;set('sending');setError('');
-   try{const res=await fetch('/api/anfrage',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':key.current.id},body});
-     const data=await res.json();if(!res.ok||data.ok!==true)throw Error(t(data.message)||t("Der Versand ist fehlgeschlagen. Bitte versuchen Sie es erneut."));
-     set('sent');form.reset();key.current=null;
-   }catch(err){setError(err.message==='Failed to fetch'?t("Die Verbindung ist unterbrochen. Ihre Eingaben bleiben erhalten."):err.message);set('idle');}
+   try{
+     const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:formData});
+     const data=await res.json();
+     if(!res.ok||!data.success)throw Error(data.message||t("Der Versand ist fehlgeschlagen. Bitte versuchen Sie es erneut."));
+     set('sent');form.reset();
+   }catch(err){
+     setError(err.message==='Failed to fetch'?t("Die Verbindung ist unterbrochen. Ihre Eingaben bleiben erhalten."):err.message);
+     set('idle');
+   }
    finally{lock.current=false;}
  }
  if(status==='sent')return <div className="ws-receipt" role="status"><b aria-hidden="true">✓</b><h3>{t("Vielen Dank für Ihre Anfrage.")}</h3><p>{t("Ihre Nachricht wurde erfolgreich versendet. Wir melden uns unter den angegebenen Kontaktdaten bei Ihnen.")}</p><button className="ws-text-link" onClick={()=>set('idle')}>{t("Weitere Anfrage stellen ↗")}</button></div>;
