@@ -22,6 +22,19 @@ const descriptions = {
  '/datenschutz':[['Datenschutz','Informationen zur Verarbeitung von Anfragen, Kontaktangaben und technischen Verbindungsdaten auf der Website der White Stone GmbH.'],['Privacy information','How White Stone handles enquiry details, household estimates and technical connection data on this website.']],
  '/agb':[['Allgemeine Geschäftsbedingungen (AGB)','Allgemeine Geschäftsbedingungen der White Stone GmbH für Gebäudereinigung, Regalservice und Haushaltshilfe.'],['Terms and Conditions','General Terms and Conditions of White Stone GmbH for building cleaning, shelf services and household support.']]
 };
+// Search-result titles only (the <title> tag and social previews). Visible page headings keep
+// page.title; these target the phrases people type into Google for Munich.
+const searchTitles = {
+ '/':['Reinigungsfirma München: Gebäudereinigung, Regalservice & Haushaltshilfe','Cleaning Company Munich: Commercial Cleaning, Shelf Services & Household Help'],
+ '/leistungen':['Reinigungsdienstleistungen München: Gebäude, Handel & Haushalt','Cleaning Services in Munich: Buildings, Retail & Homes'],
+ '/reinigung':['Gebäudereinigung München: Büro, Glas, Hotel, Fassade, Kita & Schule','Commercial Cleaning Munich: Office, Window, Hotel, Facade & Schools'],
+ '/regalservice':['Regalservice & Warenverräumung München für den Einzelhandel','Retail Shelf Services & Merchandising in Munich'],
+ '/haushalt':['Haushaltshilfe München: Haushaltsreinigung mit Preisrechner','Household Help & House Cleaning in Munich with Cost Calculator'],
+ '/ueber-uns':['Über White Stone – Ihre Reinigungsfirma aus München','About White Stone – Your Cleaning Company in Munich'],
+ '/team':['Geschäftsführer Saqib Ali – White Stone Reinigung München','Managing Director Saqib Ali – White Stone Cleaning Munich'],
+ '/ratgeber':['Ratgeber Reinigung: Tipps für Gebäude, Handel & Haushalt','Cleaning Guides: Tips for Buildings, Retail & Homes'],
+ '/kontakt':['Kontakt & Angebot anfragen – Reinigungsfirma München','Contact & Request a Quote – Cleaning Company Munich']
+};
 export function routeRecords(lang='de'){
  const {cleaningServices,adviceArticles}=getCatalog(lang);
  const commonPhotos={'/':'glas','/reinigung':'reinigung','/leistungen':'buero','/regalservice':'regalservice_mitarbeiter','/haushalt':'haushalt','/ueber-uns':'buero','/team':'ali','/ratgeber':'glas','/kontakt':'reinigung_card'};
@@ -33,14 +46,17 @@ export function routeRecords(lang='de'){
 }
 export function absolute(key,lang){return siteOrigin+localizedPath(key,lang);}
 export function pageMetadata(page,lang){
- const localTitle = page.service && !/münchen|munich/i.test(page.title)
-   ? page.title + (lang === 'en' ? ' in Munich' : ' in München') : page.title;
+ const searchTitle = searchTitles[page.key]?.[lang === 'en' ? 1 : 0];
+ const localTitle = searchTitle || (page.service &&!/münchen|munich/i.test(page.title)
+   ? page.title + (lang === 'en' ? ' in Munich' : ' in München') : page.title);
  const title=localTitle+' | White Stone GmbH', url=absolute(page.key,lang),image=siteOrigin+photos[page.photo].src;
  const verification = page.key === '/' && process.env.GOOGLE_SITE_VERIFICATION
    ? {google: process.env.GOOGLE_SITE_VERIFICATION} : undefined;
  return {title,verification,description:page.description,robots:process.env.VERCEL_ENV==='preview'?{index:false,follow:false}:{index:true,follow:true,googleBot:{'max-image-preview':'large'}},alternates:{canonical:url,languages:{de:absolute(page.key,'de'),en:absolute(page.key,'en'),'x-default':absolute(page.key,'de')}},
  openGraph:{type:page.article?'article':'website',siteName:'White Stone GmbH',locale:lang==='en'?'en_GB':'de_DE',alternateLocale:lang==='en'?'de_DE':'en_GB',title,description:page.description,url,images:[{url:image,width:photos[page.photo].width,height:photos[page.photo].height}]},
- twitter:{card:'summary_large_image',title,description:page.description,images:[image]}};
+ twitter:{card:'summary_large_image',title,description:page.description,images:[image]},
+ // Regional signals for search engines that read them (Bing, regional directories).
+ other:{'geo.region':'DE-BY','geo.placename':'München'}};
 }
 export function schemaGraph(page,lang){
  const url=absolute(page.key,lang),org=siteOrigin+'/#company',home=absolute('/',lang);
