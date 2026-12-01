@@ -3,7 +3,11 @@ import {localizedPath} from './paths';
 import {company} from './company';
 import {photos} from './photos';
 
-export const siteOrigin = new URL(process.env.SITE_URL || 'https://whitestonegmbh.de').origin;
+// The host serves the site on www and 308-redirects the bare domain there, so every
+// canonical, hreflang and sitemap URL must use www; otherwise each points to a redirect.
+const configuredOrigin = new URL(process.env.SITE_URL || 'https://www.whitestonegmbh.de');
+if (configuredOrigin.hostname === 'whitestonegmbh.de') configuredOrigin.hostname = 'www.whitestonegmbh.de';
+export const siteOrigin = configuredOrigin.origin;
 const descriptions = {
  '/':[['Reinigung, Regalservice und Haushalt in München','White Stone betreut Gebäude, Verkaufsflächen und private Haushalte. Entdecken Sie unsere drei Leistungsbereiche und fragen Sie Ihren Einsatz in München an.'],['Cleaning, shelf services and household help in Munich','Explore cleaning for buildings, retail shelf services and household help in Munich. Find the right service and request a personal quote from White Stone.']],
  '/leistungen':[['Unsere drei Leistungsbereiche','Vergleichen Sie Reinigung, Regalservice und Haushalt. Finden Sie die passende Unterstützung für Gewerbe, Einzelhandel oder Ihr Zuhause.'],['Our three service areas','Compare commercial cleaning, retail shelf services and household help. Choose the support that fits your building, shop or home.']],
@@ -40,14 +44,23 @@ export function pageMetadata(page,lang){
 }
 export function schemaGraph(page,lang){
  const url=absolute(page.key,lang),org=siteOrigin+'/#company',home=absolute('/',lang);
- const records=[{'@type':'Organization','@id':org,name:company.name,url:siteOrigin,logo:siteOrigin+'/assets/white-stone-logo.png',
+ const catalog=getCatalog(lang);
+ const offers=[...catalog.cleaningServices.map(s=>({name:s.title,url:absolute('/reinigung/'+s.slug,lang)})),
+  {name:catalog.retailService.shortTitle,url:absolute('/regalservice',lang)},
+  {name:catalog.householdService.shortTitle,url:absolute('/haushalt',lang)}];
+ const records=[{'@type':['LocalBusiness','HousekeepingService'],'@id':org,name:company.name,legalName:company.name,url:siteOrigin,
+ logo:siteOrigin+'/assets/white-stone-logo.png',image:siteOrigin+photos.reinigung_card.src,
  ...(company.email && {email:company.email}), ...(company.phone && {telephone:company.phone}),
- ...(company.address && {'@type':'LocalBusiness',address:company.address}),areaServed:{'@type':'City',name:'München'}}];
+ address:{'@type':'PostalAddress',...company.postal},
+ areaServed:{'@type':'City',name:'München'},
+ knowsLanguage:['de','en'],
+ ...(company.phone && {contactPoint:{'@type':'ContactPoint',contactType:'customer service',telephone:company.phone,...(company.email && {email:company.email}),areaServed:'DE',availableLanguage:['German','English']}}),
+ hasOfferCatalog:{'@type':'OfferCatalog',name:lang==='en'?'Services':'Leistungen',itemListElement:offers.map(o=>({'@type':'Offer',itemOffered:{'@type':'Service',name:o.name,url:o.url}}))}}];
  const isService=page.service||['/reinigung','/regalservice','/haushalt'].includes(page.key);
  const type=page.article?'Article':isService?'Service':page.key==='/kontakt'?'ContactPage':page.key==='/ueber-uns'?'AboutPage':'WebPage';
  const item={'@type':type,'@id':url+'#content',url,name:page.title,description:page.description,image:siteOrigin+photos[page.photo].src};
- if(isService){item.provider={'@id':org};item.areaServed={'@type':'City',name:'München'};}else item.inLanguage=lang;
- if(page.article){item.datePublished=page.article.date;item.headline=page.title;item.author={'@id':org};item.publisher={'@id':org};item.mainEntityOfPage=url;}
+ if(isService){item.provider={'@id':org};item.areaServed={'@type':'City',name:'München'};item.serviceType=page.service?.shortTitle||page.title;}else item.inLanguage=lang;
+ if(page.article){item.datePublished=page.article.date;item.dateModified=page.article.date;item.headline=page.title;item.author={'@id':org};item.publisher={'@id':org};item.mainEntityOfPage=url;}
  records.push(item);
  if(page.key!=='/'){
   const crumbs=[{name:lang==='en'?'Home':'Startseite',item:home}];
