@@ -20,12 +20,17 @@ export default function ContactForm({lang='de', household=false,estimate='',topi
    const zip=String(formData.get('zip')||'').trim();
    const message=String(formData.get('message')||'').trim();
    const fullName=`${first} ${last}`.trim();
+   // Unique subject per enquiry: Gmail groups mails with identical subjects into one
+   // conversation, which made separate enquiries look like a single (or missing) email.
+   const ref=new Date().toISOString().replace(/\D/g,'').slice(2,14);
    const payload={
      access_key:WEB3FORMS_KEY,
      name:fullName,
-     from_name:fullName||'White Stone Website',
+     // Constant sender name: a visitor's name as display name next to notify@web3forms.com
+     // looks like spoofing to Gmail's spam filter.
+     from_name:'White Stone Website',
      replyto:email,
-     subject:`White Stone | ${household?'Haushaltsanfrage':'Kontaktanfrage'}${topic?` (${topic})`:''}`,
+     subject:`White Stone | ${household?'Haushaltsanfrage':'Kontaktanfrage'}${topic?` (${topic})`:''} von ${fullName} · #${ref}`,
      first,
      last,
      email,
