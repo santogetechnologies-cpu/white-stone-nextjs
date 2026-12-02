@@ -28,7 +28,7 @@ function ImprintDe({ company, url }) {
 
       <h3>Kontakt</h3>
       <p>
-        Telefon: {company.phone && <a href={'tel:' + company.phone}>{company.phone}</a>}<br />
+        Telefon: {company.phone && <a href={'tel:' + company.phone}>{company.phone}</a>}{company.mobile && <> / <a href={'tel:' + company.mobile.replace(/ /g,'')}>{company.mobile}</a></>}<br />
         E-Mail: {company.email && <a href={'mailto:' + company.email}>{company.email}</a>}
       </p>
 
@@ -98,7 +98,7 @@ function ImprintEn({ company, url }) {
 
       <h3>Contact</h3>
       <p>
-        Telephone: {company.phone && <a href={'tel:' + company.phone}>{company.phone}</a>}<br />
+        Telephone: {company.phone && <a href={'tel:' + company.phone}>{company.phone}</a>}{company.mobile && <> / <a href={'tel:' + company.mobile.replace(/ /g,'')}>{company.mobile}</a></>}<br />
         Email: {company.email && <a href={'mailto:' + company.email}>{company.email}</a>}
       </p>
 
@@ -160,7 +160,7 @@ function PrivacyDe({ company, url }) {
         <strong>{company.name}</strong><br />
         Vertreten durch den Geschäftsführer: {company.director}<br />
         {company.address}<br />
-        Telefon: {company.phone && <a href={'tel:' + company.phone}>{company.phone}</a>}<br />
+        Telefon: {company.phone && <a href={'tel:' + company.phone}>{company.phone}</a>}{company.mobile && <> / <a href={'tel:' + company.mobile.replace(/ /g,'')}>{company.mobile}</a></>}<br />
         E-Mail: {company.email && <a href={'mailto:' + company.email}>{company.email}</a>}
       </p>
 
@@ -268,7 +268,7 @@ function PrivacyEn({ company, url }) {
         <strong>{company.name}</strong><br />
         Represented by Managing Director: {company.director}<br />
         {company.address}<br />
-        Telephone: {company.phone && <a href={'tel:' + company.phone}>{company.phone}</a>}<br />
+        Telephone: {company.phone && <a href={'tel:' + company.phone}>{company.phone}</a>}{company.mobile && <> / <a href={'tel:' + company.mobile.replace(/ /g,'')}>{company.mobile}</a></>}<br />
         Email: {company.email && <a href={'mailto:' + company.email}>{company.email}</a>}
       </p>
 

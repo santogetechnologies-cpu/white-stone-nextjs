@@ -13,7 +13,7 @@ export function GET() {
   const text = [
     `# ${company.name}`,
     '',
-    `> Reinigungsfirma in München: Gebäudereinigung, Regalservice für den Einzelhandel und Haushaltshilfe. Adresse: ${company.address}. Telefon: ${company.phone}. E-Mail: ${company.email}. Website auf Deutsch und Englisch (${absolute('/', 'en')}).`,
+    `> Reinigungsfirma in München: Gebäudereinigung, Regalservice für den Einzelhandel und Haushaltshilfe. Adresse: ${company.address}. Telefon: ${company.phone}, ${company.mobile}. E-Mail: ${company.email}. Website auf Deutsch und Englisch (${absolute('/', 'en')}).`,
     '',
     section('Hauptseiten', main),
     section('Reinigungsleistungen in München', pages.filter(p => p.service)),

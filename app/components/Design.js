@@ -232,7 +232,8 @@ export function Footer({lang='de'} = {}){
                 </div>
                 <div className="ws-foot-contact-val">
                   <span className="ws-foot-contact-label">{t("Telefon: ")}</span>
-                  <a href={'tel:' + company.phone}>{company.phone}</a>
+                  <a href={'tel:' + company.phone.replace(/ /g,'')}>{company.phone}</a>
+                  {company.mobile && <><br /><a href={'tel:' + company.mobile.replace(/ /g,'')}>{company.mobile}</a></>}
                 </div>
               </div>}
 

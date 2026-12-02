@@ -66,7 +66,7 @@ export function schemaGraph(page,lang){
   {name:catalog.householdService.shortTitle,url:absolute('/haushalt',lang)}];
  const records=[{'@type':['LocalBusiness','HousekeepingService'],'@id':org,name:company.name,legalName:company.name,url:siteOrigin,
  logo:siteOrigin+'/assets/white-stone-logo.png',image:siteOrigin+photos.reinigung_card.src,
- ...(company.email && {email:company.email}), ...(company.phone && {telephone:company.phone}),
+ ...(company.email && {email:company.email}), ...(company.phone && {telephone:[company.phone,company.mobile].filter(Boolean)}),
  address:{'@type':'PostalAddress',...company.postal},
  areaServed:{'@type':'City',name:'München'},
  knowsLanguage:['de','en'],
