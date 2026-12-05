@@ -64,7 +64,7 @@ export function schemaGraph(page,lang){
  const offers=[...catalog.cleaningServices.map(s=>({name:s.title,url:absolute('/reinigung/'+s.slug,lang)})),
   {name:catalog.retailService.shortTitle,url:absolute('/regalservice',lang)},
   {name:catalog.householdService.shortTitle,url:absolute('/haushalt',lang)}];
- const records=[{'@type':['LocalBusiness','HousekeepingService'],'@id':org,name:company.name,legalName:company.name,url:siteOrigin,
+ const records=[{'@type':['LocalBusiness','HousekeepingService'],'@id':org,name:company.name,legalName:company.name,alternateName:['White Stone','White Stone München','whitestonegmbh'],url:siteOrigin,
  logo:siteOrigin+'/assets/white-stone-logo.png',image:siteOrigin+photos.reinigung_card.src,
  ...(company.email && {email:company.email}), ...(company.phone && {telephone:[company.phone,company.mobile].filter(Boolean)}),
  address:{'@type':'PostalAddress',...company.postal},
@@ -82,6 +82,6 @@ export function schemaGraph(page,lang){
   const crumbs=[{name:lang==='en'?'Home':'Startseite',item:home}];
   if(page.article||page.service){const parent=page.article?'/ratgeber':'/reinigung';crumbs.push({name:descriptions[parent][lang==='en'?1:0][0],item:absolute(parent,lang)});}
   crumbs.push({name:page.title,item:url});records.push({'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))});
- }else records.push({'@type':'WebSite','@id':siteOrigin+'/#website',name:'White Stone GmbH',url:siteOrigin,inLanguage:['de','en'],publisher:{'@id':org}});
+ }else records.push({'@type':'WebSite','@id':siteOrigin+'/#website',name:'White Stone GmbH',alternateName:['White Stone','White Stone München'],url:siteOrigin,inLanguage:['de','en'],publisher:{'@id':org}});
  return {'@context':'https://schema.org','@graph':records};
 }
