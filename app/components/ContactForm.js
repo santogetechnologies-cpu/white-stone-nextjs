@@ -2,7 +2,7 @@
 import {language} from '../lib/language';
 import {useId,useRef,useState} from 'react';
 
-const WEB3FORMS_KEY = '56817e00-58b1-4168-9fb8-789862ade95d';
+const WEB3FORMS_KEY = '88d9c284-56db-4eaf-9263-d72fabf87578';
 
 export default function ContactForm({lang='de', household=false,estimate='',topic=''}) {
   const {t, url} = language(lang);
