@@ -18,8 +18,8 @@ export const company = {
   },
   director: 'Saqib Ali',
   registerCourt: 'Amtsgericht München',
-  registerNumber: '[HRB-Nummer ergänzen]',
-  vatId: '[USt-IdNr. gemäß § 27a UStG ergänzen]',
+  registerNumber: 'HRB 306006',
+  vatId: 'DE457895955',
   insurer: 'Allianz Versicherungs-AG',
   insurerTerritory: { de: 'Deutschland', en: 'Germany' }
 };
